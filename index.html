@@ -1,15 +1,43 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Архипов_И_П_портфолио | РГПУ им. А. И. Герцена</title>
-    <meta name="description" content="Электронное портфолио студента Архипова Ивана Павловича по дисциплине Информационные технологии в математике. РГПУ им. А. И. Герцена." />
-    <script type="module" crossorigin src="./assets/index-BoKB7788.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-V5zPVBio.css">
-  </head>
-  <body class="bg-slate-50 text-slate-900">
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Архипов_И_П_портфолио | РГПУ им. А. И. Герцена</title>
+  <meta name="description" content="Электронное портфолио студента Архипова Ивана Павловича по дисциплине Информационные технологии в математике. РГПУ им. А. И. Герцена." />
+  <script type="module" crossorigin src="./assets/index-BoKB7788.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-V5zPVBio.css">
+  <style>
+    .isr-report p {display:none}
+    .isr-report > div:first-child {display:none}
+    .isr-report a {display:inline-block;color:#1d4ed8;text-decoration:underline;font-size:15px;margin-top:12px}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="root"></div>
+  <script>
+    const root = document.getElementById('root')
+    const report = document.createElement('a')
+    report.href = './Архипов ИП, гр 1, п.гр 1, тема 1, ИСР, Задание 1.1.pdf'
+    report.target = '_blank'
+    report.rel = 'noopener'
+    report.textContent = 'Задание 1.1. Работа с электронными библиотеками (PDF)'
+
+    function showReport() {
+      const firstTopic = Array.from(root.querySelectorAll('h1')).some(h => h.textContent.trim().startsWith('Тема 1.'))
+      const title = Array.from(root.querySelectorAll('h3')).find(h => h.textContent.trim() === 'Инвариантная самостоятельная работа (ИСР)')
+      const card = firstTopic && title ? title.parentElement : null
+      if (report.parentElement && report.parentElement !== card) {
+        report.parentElement.classList.remove('isr-report')
+        report.remove()
+      }
+      if (card && !card.contains(report)) {
+        card.classList.add('isr-report')
+        card.append(report)
+      }
+    }
+    new MutationObserver(showReport).observe(root, {childList:true, subtree:true, characterData:true})
+  </script>
+</body>
 </html>
