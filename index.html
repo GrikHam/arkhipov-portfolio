@@ -12,6 +12,12 @@
     .isr-report p {display:none}
     .isr-report > div:first-child {display:none}
     .isr-report a {display:inline-block;color:#1d4ed8;text-decoration:underline;font-size:15px;margin-top:12px}
+    .has-files > p, .has-files > div:first-child {display:none}
+    .topic-files {max-width:680px;margin:12px auto;text-align:left;font-size:15px;line-height:1.55}
+    .topic-files strong {display:block;text-align:center;color:#334155}
+    .topic-files a {display:inline-block;margin:20px 0 4px;color:#1d4ed8;text-decoration:underline;font-weight:600}
+    .topic-files p {color:#475569}
+    @media(max-width:600px){.has-files {padding:18px}}
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -51,7 +57,53 @@
         card.append(report)
       }
     }
-    new MutationObserver(showReport).observe(root, {childList:true, subtree:true, characterData:true})
+    const topicTwo = {
+      'Лабораторная работа': [
+        ['Архипов Иван Павлович, гр 1, п.гр 1, ЛР графики.xlsx', 'Графики функций и поверхностей (XLSX)',
+         'Построены прямая, шесть графиков функций и две поверхности. На последнем листе можно менять коэффициенты a и b. Использованы СТЕПЕНЬ, КОРЕНЬ, ABS и LN.'],
+        ['Архипов Иван Павлович, гр 1, п.гр 1, ЛР матрицы.xlsx', 'Действия с матрицами (XLSX)',
+         'В книге шесть заданий. Матрицы складываются, вычитаются и умножаются. Для проверки обратная матрица умножается на исходную. Использованы МЕДИН, МУМНОЖ, ТРАНСП, МОПРЕД, МОБР и ОКРУГЛ.']
+      ],
+      'Вариативная самостоятельная работа (ВСР)': [
+        ['Архипов ИП, гр 1, п.гр 1, тема 2, ВСР, Задание 2.1.pdf', 'Задание 2.1. Сравнение математических функций (PDF)',
+         'В таблице сопоставлены формулы Excel 2024, LibreOffice Calc 26.8 и Яндекс Таблиц. Для графиков и матриц приведены примеры из лабораторных работ.']
+      ]
+    }
+    const files = document.createElement('section')
+    files.className = 'topic-files'
+    function showFiles() {
+      showReport()
+      const second = Array.from(root.querySelectorAll('h1')).some(h => h.textContent.trim() === 'Тема 2')
+      const title = second && Array.from(root.querySelectorAll('h3')).find(h => Object.hasOwn(topicTwo, h.textContent.trim()))
+      const card = title ? title.parentElement : null
+      if (files.parentElement && files.parentElement !== card) {
+        files.parentElement.classList.remove('has-files')
+        files.remove()
+      }
+      if (!card) return
+      const key = title.textContent.trim()
+      if (files.dataset.tab !== key) {
+        files.dataset.tab = key
+        const caption = document.createElement('strong')
+        caption.textContent = 'Использование электронных таблиц при моделировании математических задач'
+        files.replaceChildren(caption)
+        for (const [file, label, description] of topicTwo[key]) {
+          const link = document.createElement('a')
+          link.href = './' + file
+          link.textContent = label
+          if (file.endsWith('.xlsx')) link.download = file
+          else { link.target = '_blank'; link.rel = 'noopener' }
+          const detail = document.createElement('p')
+          detail.textContent = description
+          files.append(link, detail)
+        }
+      }
+      if (!card.contains(files)) {
+        card.classList.add('has-files')
+        card.append(files)
+      }
+    }
+    new MutationObserver(showFiles).observe(root, {childList:true, subtree:true, characterData:true})
   </script>
 </body>
 </html>
