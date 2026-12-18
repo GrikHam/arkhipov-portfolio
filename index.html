@@ -18,21 +18,35 @@
   <div id="root"></div>
   <script>
     const root = document.getElementById('root')
+    const reports = {
+      'Инвариантная самостоятельная работа (ИСР)': [
+        './Архипов ИП, гр 1, п.гр 1, тема 1, ИСР, Задание 1.1.pdf',
+        'Задание 1.1. Работа с электронными библиотеками (PDF)'
+      ],
+      'Вариативная самостоятельная работа (ВСР)': [
+        './Архипов ИП, гр 1, п.гр 1, тема 1, ВСР, Задание 1.2.pdf',
+        'Задание 1.2. Мобильные приложения для решения задач по высшей математике (PDF)'
+      ]
+    }
     const report = document.createElement('a')
-    report.href = './Архипов ИП, гр 1, п.гр 1, тема 1, ИСР, Задание 1.1.pdf'
     report.target = '_blank'
     report.rel = 'noopener'
-    report.textContent = 'Задание 1.1. Работа с электронными библиотеками (PDF)'
 
     function showReport() {
       const firstTopic = Array.from(root.querySelectorAll('h1')).some(h => h.textContent.trim().startsWith('Тема 1.'))
-      const title = Array.from(root.querySelectorAll('h3')).find(h => h.textContent.trim() === 'Инвариантная самостоятельная работа (ИСР)')
+      const title = Array.from(root.querySelectorAll('h3')).find(h => Object.hasOwn(reports, h.textContent.trim()))
       const card = firstTopic && title ? title.parentElement : null
       if (report.parentElement && report.parentElement !== card) {
         report.parentElement.classList.remove('isr-report')
         report.remove()
       }
-      if (card && !card.contains(report)) {
+      if (!card) return
+      const [path, label] = reports[title.textContent.trim()]
+      if (report.textContent !== label) {
+        report.href = path
+        report.textContent = label
+      }
+      if (!card.contains(report)) {
         card.classList.add('isr-report')
         card.append(report)
       }
